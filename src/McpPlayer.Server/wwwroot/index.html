@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Player — AI Playlist Agent</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🎧 MCP Player</h1>
+            <div id="auth-status" class="status disconnected">Not Connected</div>
+        </header>
+
+        <section id="now-playing">
+            <div id="player-container">
+                <div id="youtube-player"></div>
+            </div>
+            <div id="track-info">
+                <div id="track-title">No track loaded</div>
+                <div id="track-artist"></div>
+            </div>
+            <div id="controls">
+                <button id="btn-prev" title="Previous" disabled>⏮︎</button>
+                <button id="btn-play" title="Play">▶</button>
+                <button id="btn-next" title="Next">⏭︎</button>
+            </div>
+            <div id="progress">
+                <span id="time-current">0:00</span>
+                <input type="range" id="progress-bar" min="0" max="100" value="0">
+                <span id="time-total">0:00</span>
+            </div>
+        </section>
+
+        <section id="queue-section">
+            <div class="section-header">
+                <h2>Queue</h2>
+                <button id="btn-clear" title="Clear queue">🗑 Clear</button>
+            </div>
+            <div id="queue-list">
+                <p class="empty-state">Queue is empty. Use the AI agent to add tracks.</p>
+            </div>
+        </section>
+
+        <section id="history-section">
+            <div class="section-header">
+                <h2>History</h2>
+                <button id="btn-clear-history" class="clear-btn" title="Clear history">🗑 Clear</button>
+            </div>
+            <div id="history-list"></div>
+        </section>
+    </div>
+
+    <!-- SignalR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- Player logic -->
+    <script src="/js/player.js"></script>
+</body>
+</html>
